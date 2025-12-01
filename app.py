@@ -2,10 +2,10 @@ from flask import Flask
 import socket
 
 app = Flask(__name__)
+
 hostname = socket.gethostname()
 ip_address = socket.gethostbyname(hostname)
 
-# REQUIRED MODIFICATION FOR FINAL TEST
 @app.route('/')
 def hello_cloud():
     return 'Welcome to Koti Final Test API Server'
@@ -17,5 +17,3 @@ def host_name():
 @app.route('/ip')
 def host_ip():
     return ip_address
-
-app.run(host='0.0.0.0')
